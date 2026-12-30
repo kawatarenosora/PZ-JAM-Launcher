@@ -5,12 +5,12 @@
 
 ## Zink (Mesa)
 
-Tested working with `mesa3d-26.2.4-release-msvc` (one environment, no warranty).
+Tested working with `mesa3d-26.3.3-release-msvc` (one environment, no warranty).
 
-1. Download `mesa3d-26.2.4-release-msvc.7z`:
-   `https://github.com/pal1000/mesa-dist-win/releases/download/26.2.4/mesa3d-26.2.4-release-msvc.7z`
+1. Download `mesa3d-26.3.3-release-msvc.7z`:
+   `https://github.com/pal1000/mesa-dist-win/releases/download/26.3.3/mesa3d-26.3.3-release-msvc.7z`
 2. Extract it
-3. From `mesa3d-26.2.4-release-msvc\x64\`, copy to **both** locations:
+3. From `mesa3d-26.3.3-release-msvc\x64\` (or `x64\` depending on archive layout), copy to **both** locations:
    - `opengl32.dll`, `libgallium_wgl.dll`, `dxil.dll`
    - A: `...\Steam\steamapps\common\ProjectZomboid\`
    - B: `...\Steam\steamapps\common\ProjectZomboid\jre64\bin\`

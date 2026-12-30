@@ -348,8 +348,17 @@ internal sealed class MainForm : Form
         {
             try
             {
-                if (File.Exists(f + ".off") && !File.Exists(f))
-                    File.Move(f + ".off", f);
+                if (File.Exists(f + ".off"))
+                {
+                    if (!File.Exists(f))
+                        File.Move(f + ".off", f);
+                    else
+                        // ★手動で Mesa を更新した場合など、.dll と .off が
+                        //   併存すると GetVkState() が不明 (-1) になり
+                        //   GALLIUM_DRIVER が渡らず D3D12 に落ちる。古い
+                        //   退避ファイルを消して在席状態に正規化する。
+                        File.Delete(f + ".off");
+                }
             }
             catch (Exception ex) { Log($"Mesa restore failed {Path.GetFileName(f)}: {ex.Message}"); }
         }

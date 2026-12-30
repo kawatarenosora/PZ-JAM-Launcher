@@ -14,6 +14,10 @@ Tested working with `mesa3d-26.3.3-release-msvc` (one environment, no warranty).
    - `opengl32.dll`, `libgallium_wgl.dll`, `dxil.dll`
    - A: `...\Steam\steamapps\common\ProjectZomboid\`
    - B: `...\Steam\steamapps\common\ProjectZomboid\jre64\bin\`
+   - If an old `opengl32.dll.off` remains next to the copied `opengl32.dll`, delete it
+     (or select **VK (Zink)** in the launcher): a `.dll` + `.off` pair makes the
+     launcher treat the state as unknown and launch Mesa without `GALLIUM_DRIVER=zink`,
+     which falls back to D3D12.
 4. Create two empty files:
    - A: `ProjectZomboid64.exe.local`
    - B: `java.exe.local`
